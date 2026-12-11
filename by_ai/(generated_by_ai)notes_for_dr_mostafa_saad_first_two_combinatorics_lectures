@@ -1,0 +1,1265 @@
+///////don't forget to review bijection
+
+
+
+
+
+
+
+
+/*
+================================================================================
+                    COMBINATORICS - COMPETITIVE PROGRAMMING
+                              STUDY MATERIAL
+================================================================================
+
+TABLE OF CONTENTS
+-----------------
+1.  Basic Counting Principles
+2.  Multiplication Rule
+3.  Addition (Sum) Rule
+4.  Division Rule
+5.  Circular Permutations
+6.  Double Counting
+7.  Bijection
+8.  Permutations
+9.  Combinations
+10. Binomial Coefficients
+11. Why Sum C(n,k) = 2^n
+12. Binomial Theorem
+13. Removing Equal Subsets
+14. Multiset Permutations
+15. GCD Cancellation and Overflow
+16. Modular Arithmetic Warning
+17. Competitive Programming Applications
+
+
+================================================================================
+1. BASIC COUNTING PRINCIPLES
+================================================================================
+
+Combinatorics:
+    The branch of mathematics concerned with counting objects,
+    arrangements, selections, and configurations.
+
+There are two important questions:
+
+    1. How many possibilities are there?
+    2. Are two different representations actually the same result?
+
+
+================================================================================
+2. MULTIPLICATION RULE (PRODUCT RULE)
+================================================================================
+
+If a process consists of multiple independent stages:
+
+    Stage 1: a choices
+    Stage 2: b choices
+    Stage 3: c choices
+
+Then:
+
+    Total possibilities = a * b * c
+
+Example:
+    You have 3 people.
+
+    Each person can either:
+        0 = Not attend
+        1 = Attend
+
+    Person 1: 2 choices
+    Person 2: 2 choices
+    Person 3: 2 choices
+
+    Total = 2 * 2 * 2 = 2^3 = 8
+
+In general:
+
+    n people, each with 2 choices:
+
+    Total = 2^n
+
+Important:
+    The multiplication rule counts ordered decisions by stages.
+    It does not automatically remove duplicate representations.
+
+
+================================================================================
+3. ADDITION RULE (SUM RULE)
+================================================================================
+
+If we divide all possible outcomes into mutually exclusive cases,
+we can count each case and add the results.
+
+Mutually exclusive means:
+    An outcome cannot belong to two different cases simultaneously.
+
+Example:
+
+    A student can choose exactly one of:
+
+        3 mathematics courses
+        4 programming courses
+
+    Total choices = 3 + 4 = 7
+
+In general:
+
+    Total = a + b
+
+For subsets of n elements:
+
+    Case 1: Choose 0 elements.
+    Case 2: Choose 1 element.
+    Case 3: Choose 2 elements.
+    ...
+    Case n+1: Choose n elements.
+
+    Total = C(n,0) + C(n,1) + ... + C(n,n)
+
+
+================================================================================
+4. DIVISION RULE
+================================================================================
+
+The Division Rule is used when our initial counting method
+counts every actual distinct result exactly d times.
+
+Formula:
+
+    Number of distinct results = m / d
+
+Where:
+
+    m = Total number of representations counted initially.
+
+    d = Number of representations of each actual result.
+
+Why divide?
+
+    Because different representations can describe the same result.
+
+Example:
+
+    Suppose we have:
+
+        (A, B)
+        (B, A)
+
+    If order matters, these are different.
+
+    If order does not matter, both represent:
+
+        {A, B}
+
+    Therefore, we counted the same actual result twice.
+
+    We divide by 2.
+
+IMPORTANT CONDITION:
+
+    Every distinct result must be counted exactly d times.
+
+    If different results have different numbers of representations,
+    simply dividing by one constant d is not valid.
+
+
+================================================================================
+5. CIRCULAR PERMUTATIONS
+================================================================================
+
+Suppose we arrange 3 people around a circular table.
+
+People:
+
+    A, B, C
+
+If we arrange them in a line:
+
+    3! = 6
+
+Possible arrangements:
+
+    ABC
+    ACB
+    BAC
+    BCA
+    CAB
+    CBA
+
+But in a circular arrangement, rotations are equivalent.
+
+For example:
+
+    ABC
+    BCA
+    CAB
+
+All represent the same circular arrangement.
+
+Each circular arrangement was counted 3 times.
+
+Therefore:
+
+    Answer = 3! / 3 = 2
+
+General formula for arranging n distinct people around a circle:
+
+    Circular permutations = (n - 1)!
+
+Why?
+
+    There are n! linear arrangements.
+
+    Each circular arrangement has n rotational representations.
+
+    Answer = n! / n = (n - 1)!
+
+Note:
+    This assumes rotations are equivalent, but reflections are
+    considered different arrangements.
+
+
+================================================================================
+6. DOUBLE COUNTING
+================================================================================
+
+Double Counting is a proof technique.
+
+The idea:
+
+    Count the exact same set of objects in two different ways.
+
+Since both methods count the same objects, their answers must
+be equal.
+
+Example:
+
+    N people independently decide whether to attend a meeting.
+
+    We want to count all possible attendance configurations.
+
+METHOD 1: Person by person
+
+    Each person has 2 choices:
+
+        Attend
+        Do not attend
+
+    Total = 2 * 2 * ... * 2
+
+    Total = 2^N
+
+
+METHOD 2: Group by number of attendees
+
+    Instead of considering each person's decision,
+    group configurations according to the number of attendees.
+
+    Exactly 0 people attend:
+
+        C(N,0)
+
+    Exactly 1 person attends:
+
+        C(N,1)
+
+    Exactly 2 people attend:
+
+        C(N,2)
+
+    ...
+
+    Exactly N people attend:
+
+        C(N,N)
+
+    By the Sum Rule:
+
+        Total = SUM from k=0 to N of C(N,k)
+
+
+Both methods count exactly the same attendance configurations.
+
+Therefore:
+
+        SUM C(N,k) = 2^N
+
+    where k ranges from 0 to N.
+
+
+================================================================================
+7. BIJECTION
+================================================================================
+
+Bijection in Arabic:
+
+    تقابل
+    دالة تقابلية
+
+A bijection is a one-to-one correspondence between two sets.
+
+Meaning:
+
+    Every element in set A corresponds to exactly one element
+    in set B.
+
+    Every element in set B also corresponds to exactly one
+    element in set A.
+
+Therefore:
+
+    The two sets have exactly the same number of elements.
+
+    |A| = |B|
+
+Example:
+
+    Set A = All subsets of {A, B, C}
+
+    Set B = All binary strings of length 3
+
+Correspondence:
+
+    {}          <-> 000
+    {A}         <-> 100
+    {B}         <-> 010
+    {C}         <-> 001
+    {A,B}       <-> 110
+    {A,C}       <-> 101
+    {B,C}       <-> 011
+    {A,B,C}     <-> 111
+
+Each subset corresponds to exactly one binary string.
+
+Therefore:
+
+    Number of subsets = Number of binary strings of length 3
+
+    = 2^3 = 8
+
+Generalization:
+
+    Every subset of an N-element set corresponds to a binary
+    string of length N.
+
+    Therefore, the number of subsets is:
+
+        2^N
+
+
+================================================================================
+8. PERMUTATIONS
+================================================================================
+
+Permutation means ARRANGEMENT.
+
+In permutations:
+
+    ORDER MATTERS.
+
+Example:
+
+    Select 2 people from:
+
+        {A, B, C, D}
+
+    Ordered arrangements:
+
+        (A,B)
+        (B,A)
+        (A,C)
+        (C,A)
+        ...
+
+    Notice:
+
+        (A,B) != (B,A)
+
+    Because the order is different.
+
+Formula:
+
+    P(n,k) = n! / (n-k)!
+
+Where:
+
+    n = Total number of distinct elements.
+
+    k = Number of elements selected and arranged.
+
+Example:
+
+    P(4,2) = 4! / (4-2)!
+
+            = 24 / 2
+
+            = 12
+
+Interpretation:
+
+    4 choices for the first position.
+    3 choices for the second position.
+
+    4 * 3 = 12
+
+
+FACTORIAL:
+
+    n! = n * (n-1) * ... * 2 * 1
+
+    0! = 1
+
+Examples:
+
+    3! = 6
+    4! = 24
+    5! = 120
+
+
+================================================================================
+9. COMBINATIONS
+================================================================================
+
+Combination means SELECTION.
+
+In combinations:
+
+    ORDER DOES NOT MATTER.
+
+Example:
+
+    Select 2 people from:
+
+        {A, B, C, D}
+
+    These are the possible groups:
+
+        {A,B}
+        {A,C}
+        {A,D}
+        {B,C}
+        {B,D}
+        {C,D}
+
+    Notice:
+
+        {A,B} = {B,A}
+
+    They are the same group.
+
+Formula:
+
+                n!
+    C(n,k) = -----------
+             k!(n-k)!
+
+Also written as:
+
+    nCk
+    Choose(n,k)
+    (n choose k)
+
+Example:
+
+    C(4,2) = 4! / (2! * 2!)
+
+           = 24 / 4
+
+           = 6
+
+
+WHEN TO USE WHICH?
+
+    Permutation:
+        Order matters.
+
+        Example: Arranging people in a line.
+
+    Combination:
+        Order does not matter.
+
+        Example: Selecting a team.
+
+IMPORTANT:
+
+    A combination is a selection of elements, not an arrangement.
+
+
+================================================================================
+10. BINOMIAL COEFFICIENTS
+================================================================================
+
+The notation:
+
+        ( n )
+        ( k )
+
+Is called a BINOMIAL COEFFICIENT.
+
+It is pronounced:
+
+    "n choose k"
+
+It means:
+
+    The number of ways to choose exactly k elements
+    from n distinct elements, without caring about order.
+
+Formula:
+
+                n!
+    C(n,k) = -----------
+             k!(n-k)!
+
+Why is it called a binomial coefficient?
+
+    Because it appears as the coefficient when expanding:
+
+        (x + y)^n
+
+    A binomial is an expression with two terms.
+
+    Example:
+
+        (x + y)
+
+    The binomial coefficients are the numbers appearing
+    in the expansion.
+
+
+IMPORTANT SPECIAL CASES:
+
+    C(n,0) = 1
+
+        There is exactly one way to select nothing.
+
+    C(n,1) = n
+
+        There are n ways to select one element.
+
+    C(n,n) = 1
+
+        There is exactly one way to select all elements.
+
+    C(n,k) = C(n,n-k)
+
+        Choosing k elements to include is equivalent to
+        choosing n-k elements to exclude.
+
+
+================================================================================
+11. WHY SUM C(n,k) = 2^n
+================================================================================
+
+This is one of the most important combinatorial identities.
+
+Formula:
+
+        SUM from k=0 to n of C(n,k) = 2^n
+
+Let's understand it.
+
+Suppose we have:
+
+    A, B, C
+
+We want to count all possible subsets.
+
+METHOD 1: Binary decisions
+
+    Each element has two possibilities:
+
+        Included
+        Not included
+
+    Therefore:
+
+        2 * 2 * 2 = 2^3 = 8
+
+
+METHOD 2: Group by subset size
+
+    k = 0:
+
+        {}
+
+        C(3,0) = 1
+
+
+    k = 1:
+
+        {A}, {B}, {C}
+
+        C(3,1) = 3
+
+
+    k = 2:
+
+        {A,B}, {A,C}, {B,C}
+
+        C(3,2) = 3
+
+
+    k = 3:
+
+        {A,B,C}
+
+        C(3,3) = 1
+
+
+Add all cases:
+
+    C(3,0) + C(3,1) + C(3,2) + C(3,3)
+
+    = 1 + 3 + 3 + 1
+
+    = 8
+
+Therefore:
+
+    C(3,0) + C(3,1) + C(3,2) + C(3,3) = 2^3
+
+GENERAL IDEA:
+
+    Left side:
+        Counts subsets according to their sizes.
+
+    Right side:
+        Counts subsets by making an independent
+        include/exclude decision for every element.
+
+    Both count exactly the same set of subsets.
+
+    Therefore:
+
+        SUM C(n,k) = 2^n
+
+
+COMPETITIVE PROGRAMMING APPLICATION:
+
+    If you see:
+
+        SUM C(n,k), k = 0 ... n
+
+    You can replace it with:
+
+        2^n
+
+    This can eliminate an O(n) summation.
+
+    In modular arithmetic:
+
+        Use binary exponentiation:
+
+            binpow(2, n, MOD)
+
+    If the answer is an ordinary integer and n is small enough:
+
+        1LL << n
+
+    Be careful:
+        A bit shift is limited by the integer type's width.
+        Do not use it for arbitrarily large n.
+
+
+================================================================================
+12. BINOMIAL THEOREM
+================================================================================
+
+The Binomial Theorem states:
+
+    (x + y)^n = SUM C(n,k) * x^(n-k) * y^k
+
+    where k goes from 0 to n.
+
+Example:
+
+    (x + y)^3
+
+    = (x+y)(x+y)(x+y)
+
+    Expansion:
+
+    = x^3 + 3x^2y + 3xy^2 + y^3
+
+Using binomial coefficients:
+
+    = C(3,0)*x^3
+      + C(3,1)*x^2*y
+      + C(3,2)*x*y^2
+      + C(3,3)*y^3
+
+    = 1*x^3 + 3*x^2*y + 3*x*y^2 + 1*y^3
+
+
+WHY DOES C(3,1) = 3?
+
+    To obtain x^2*y, we must choose y from exactly one
+    of the three brackets:
+
+        (y)(x)(x)
+        (x)(y)(x)
+        (x)(x)(y)
+
+    There are 3 choices for which bracket contributes y.
+
+    Therefore:
+
+        C(3,1) = 3
+
+
+CONNECTION TO SUM C(n,k) = 2^n:
+
+    Start with:
+
+        (x+y)^n = SUM C(n,k)*x^(n-k)*y^k
+
+    Substitute:
+
+        x = 1
+        y = 1
+
+    Left side:
+
+        (1+1)^n = 2^n
+
+    Right side:
+
+        SUM C(n,k) * 1^(n-k) * 1^k
+
+        = SUM C(n,k)
+
+    Therefore:
+
+        SUM C(n,k) = 2^n
+
+
+================================================================================
+13. REMOVING EQUAL SUBSETS
+================================================================================
+
+This concept explains the relationship between permutations
+and combinations.
+
+Suppose we have:
+
+    {1, 2, 3, 4}
+
+We want to select 2 elements.
+
+If we initially count ORDERED pairs:
+
+    (1,2)
+    (2,1)
+
+    (1,3)
+    (3,1)
+
+    (1,4)
+    (4,1)
+
+    (2,3)
+    (3,2)
+
+    (2,4)
+    (4,2)
+
+    (3,4)
+    (4,3)
+
+Total:
+
+    P(4,2) = 12
+
+But we actually want combinations.
+
+For example:
+
+    (1,2) and (2,1)
+
+Both represent the same subset:
+
+    {1,2}
+
+Every subset of size k can be arranged in:
+
+    k!
+
+different ways.
+
+Therefore:
+
+    Every combination was counted k! times.
+
+To remove the duplicate orderings:
+
+    Divide by k!
+
+Thus:
+
+    C(n,k) = P(n,k) / k!
+
+Substitute the permutation formula:
+
+    C(n,k) = [n! / (n-k)!] / k!
+
+    C(n,k) = n! / [k!(n-k)!]
+
+
+EXAMPLE:
+
+    C(4,2) = P(4,2) / 2!
+
+           = 12 / 2
+
+           = 6
+
+IMPORTANT:
+
+    We divide by the number of different orderings
+    of the same selected elements.
+
+    We do NOT divide by the number of elements themselves.
+
+    The divisor is k!, because k selected distinct elements
+    have k! possible orderings.
+
+
+================================================================================
+14. MULTISET PERMUTATIONS
+================================================================================
+
+What if some elements are IDENTICAL?
+
+Example:
+
+    AABBBXYZ
+
+Total number of characters:
+
+    n = 8
+
+Frequencies:
+
+    A appears 2 times.
+    B appears 3 times.
+    X appears 1 time.
+    Y appears 1 time.
+    Z appears 1 time.
+
+If all characters were distinct:
+
+    Number of arrangements = 8!
+
+But A's are identical.
+
+Swapping the two A's does not create a new arrangement.
+
+There are:
+
+    2!
+
+ways to rearrange the identical A's.
+
+Similarly, there are:
+
+    3!
+
+ways to rearrange the identical B's.
+
+These rearrangements are duplicates.
+
+Therefore:
+
+    Number of distinct permutations:
+
+              8!
+       ----------------
+          2! * 3!
+
+       = 40320 / 12
+
+       = 3360
+
+
+GENERAL FORMULA:
+
+    Suppose we have n total elements.
+
+    Some elements appear with frequencies:
+
+        s1, s2, ..., sk
+
+    Then:
+
+                  n!
+    Answer = -------------
+             s1!*s2!*...*sk!
+
+This is called a MULTINOMIAL COEFFICIENT.
+
+WHY?
+
+    We initially count all elements as different.
+
+    Then we remove duplicate arrangements caused by
+    identical elements.
+
+    Each distinct arrangement was counted:
+
+        s1! * s2! * ... * sk!
+
+    times.
+
+
+================================================================================
+15. GCD CANCELLATION AND OVERFLOW
+================================================================================
+
+Problem:
+
+    Factorials grow extremely quickly.
+
+    For example:
+
+        20! = 2432902008176640000
+
+    This fits in signed 64-bit integer.
+
+    But:
+
+        21!
+
+    Does not fit in signed 64-bit integer.
+
+If we calculate:
+
+                 n!
+    -------------------------
+       s1!*s2!*...*sk!
+
+    directly, the numerator might overflow before
+    we perform the division.
+
+SOLUTION: GCD CANCELLATION
+
+Instead of calculating factorials directly,
+represent the numerator and denominator as lists of factors.
+
+Example:
+
+    perm(8, {2,3})
+
+    Formula:
+
+        8! / (2! * 3!)
+
+    Numerator:
+
+        num = [2,3,4,5,6,7,8]
+
+    Denominator:
+
+        den = [2,2,3]
+
+    We need to cancel every denominator factor
+    using factors in the numerator.
+
+GCD means Greatest Common Divisor.
+
+    gcd(a,b) = greatest positive integer dividing both a and b.
+
+Example:
+
+    gcd(12,8) = 4
+
+    12 / 4 = 3
+    8 / 4 = 2
+
+CANCELLATION PROCESS:
+
+    Start:
+
+        num = [2,3,4,5,6,7,8]
+        den = [2,2,3]
+
+    Cancel first denominator factor 2:
+
+        gcd(2,2) = 2
+
+        2 / 2 = 1
+        2 / 2 = 1
+
+    Numerator becomes:
+
+        [1,3,4,5,6,7,8]
+
+    Cancel second denominator factor 2:
+
+        gcd(4,2) = 2
+
+        4 / 2 = 2
+        2 / 2 = 1
+
+    Numerator becomes:
+
+        [1,3,2,5,6,7,8]
+
+    Cancel denominator factor 3:
+
+        gcd(3,3) = 3
+
+        3 / 3 = 1
+        3 / 3 = 1
+
+    Numerator becomes:
+
+        [1,1,2,5,6,7,8]
+
+    All denominator factors are now canceled.
+
+Multiply the remaining numerator:
+
+    1 * 1 * 2 * 5 * 6 * 7 * 8
+
+    = 3360
+
+
+C++ IMPLEMENTATION:
+
+    #include <bits/stdc++.h>
+    using namespace std;
+
+    long long perm(int n, vector<int> freq) {
+        const long long MOD = 1e9 + 7;
+
+        vector<long long> num, den;
+
+        // Numerator: n!
+        for (int i = 2; i <= n; i++)
+            num.push_back(i);
+
+        // Denominator: product of all freq[i]!
+        for (int f : freq) {
+            for (int i = 2; i <= f; i++)
+                den.push_back(i);
+        }
+
+        // Cancel denominator factors using GCD.
+        for (auto d : den) {
+            for (auto &u : num) {
+                if (d == 1)
+                    break;
+
+                long long g = gcd(u, d);
+
+                u /= g;
+                d /= g;
+            }
+        }
+
+        // Multiply remaining numerator factors.
+        long long ans = 1;
+
+        for (auto u : num)
+            ans = ans * u % MOD;
+
+        return ans;
+    }
+
+    int main() {
+        cout << perm(8, {2,3}) << '\n';
+    }
+
+    Output:
+
+        3360
+
+
+COMPLEXITY:
+
+    Number of numerator factors = O(n).
+
+    Number of denominator factors = O(n).
+
+    Every denominator factor may scan all numerator factors.
+
+    Number of GCD operations = O(n^2).
+
+    Each GCD takes O(log n).
+
+    Total:
+
+        O(n^2 log n)
+
+    Space:
+
+        O(n)
+
+
+IMPORTANT:
+
+    The GCD cancellation technique avoids constructing n!.
+
+    However, the final answer can still be extremely large.
+
+    We use modulo when multiplying the remaining factors.
+
+
+================================================================================
+16. MODULAR ARITHMETIC WARNING
+================================================================================
+
+Suppose:
+
+    MOD = 1,000,000,007
+
+A common mistake:
+
+    (a / b) % MOD
+
+cannot generally be calculated as:
+
+    (a % MOD) / (b % MOD)
+
+Integer division and modulo do not work that way.
+
+For example:
+
+    (10 / 2) % 7 = 5
+
+But:
+
+    (10 % 7) / (2 % 7)
+
+    = 3 / 2
+
+    = 1  (integer division)
+
+The results are different.
+
+For a prime MOD, modular division can be performed using
+a modular inverse when the denominator is not divisible
+by MOD.
+
+Fermat's Little Theorem:
+
+    If MOD is prime and b is not divisible by MOD:
+
+        b^(MOD-1) ≡ 1 (mod MOD)
+
+Therefore:
+
+        b^(-1) ≡ b^(MOD-2) (mod MOD)
+
+So:
+
+        a / b (mod MOD)
+
+is calculated as:
+
+        a * binpow(b, MOD-2, MOD) % MOD
+
+This is the standard technique used with precomputed
+factorials and inverse factorials.
+
+
+================================================================================
+17. COMPETITIVE PROGRAMMING APPLICATIONS
+================================================================================
+
+WHEN YOU SEE THESE PATTERNS:
+
+1. Select k elements from n elements, order does not matter:
+
+       C(n,k)
+
+2. Select and arrange k elements from n elements:
+
+       P(n,k)
+
+3. Arrange n elements with repeated identical elements:
+
+                   n!
+       -------------------------
+       s1!*s2!*...*sk!
+
+4. Count all subsets of n elements:
+
+       2^n
+
+5. Sum all binomial coefficients:
+
+       SUM C(n,k) = 2^n
+
+6. Arrange n distinct elements around a circle,
+   considering rotations identical:
+
+       (n-1)!
+
+7. Every result is counted exactly d times:
+
+       Answer = m/d
+
+8. Need to remove different orderings of the same k elements:
+
+       Divide by k!
+
+9. Need to avoid factorial overflow:
+
+       GCD cancellation or modular factorials.
+
+10. Need to calculate powers modulo MOD:
+
+       Binary exponentiation.
+
+
+================================================================================
+                         FINAL SUMMARY
+================================================================================
+
+    PERMUTATION:
+        Order matters.
+
+        P(n,k) = n! / (n-k)!
+
+    COMBINATION:
+        Order does not matter.
+
+        C(n,k) = n! / (k!(n-k)!)
+
+    DIVISION RULE:
+        Remove repeated representations.
+
+        Answer = m/d
+
+    DOUBLE COUNTING:
+        Count the same set in two different ways.
+
+    BIJECTION:
+        One-to-one correspondence between two sets.
+
+    BINOMIAL COEFFICIENT:
+        C(n,k) = Number of ways to choose k elements from n.
+
+    BINOMIAL IDENTITY:
+
+        SUM C(n,k) = 2^n
+
+    MULTINOMIAL COEFFICIENT:
+
+                 n!
+        --------------------
+        s1!*s2!*...*sk!
+
+    GCD CANCELLATION:
+        Cancel denominator factors before multiplying
+        the remaining numerator factors.
+
+================================================================================
+                              END OF NOTES
+================================================================================
+*/
